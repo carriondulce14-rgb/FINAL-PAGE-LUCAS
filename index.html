@@ -719,9 +719,18 @@
             <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start gap-2.5">
                 <i data-lucide="shield-alert" class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5"></i>
                 <p class="text-xs sm:text-sm text-amber-900 leading-snug">
-                    <strong>Material en validación.</strong> Las manos del abecedario son ilustraciones de apoyo. Para usarse como referencia oficial deben ser revisadas por una persona competente en LSC (preferiblemente nativa o intérprete certificada).
+                    <strong>Material en validación.</strong> Las manos del abecedario son de apoyo. Para usarse como referencia oficial deben ser revisadas por una persona competente en LSC (preferiblemente nativa o intérprete certificada).
                 </p>
             </div>
+
+            <!-- Crédito / atribución de las imágenes del abecedario -->
+            <p class="text-[11px] text-slate-500 flex items-start gap-1.5">
+                <i data-lucide="youtube" class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-slate-400"></i>
+                <span>Imágenes del abecedario tomadas de:
+                    <a href="https://youtu.be/NdtnzWEHPzM" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-slate-600 hover:text-blue-700">video de YouTube (abecedario LSC)</a>.
+                    Usadas con fines educativos; los derechos pertenecen a su autor.
+                </span>
+            </p>
 
             <!-- Resultado: nombre deletreado en señas -->
             <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 comic-card">
@@ -2561,8 +2570,21 @@
            MI NOMBRE EN SEÑAS: deletrea el nombre con el abecedario manual LSC.
            - Normaliza tildes (á→A), ü→U; conserva la Ñ.
            - Separa por palabras (espacios) y muestra una tarjeta por letra.
+           - Muestra la imagen real de abecedario/<letra>.<ext> si existe; si
+             aún no se ha subido, usa el dibujo SVG de respaldo.
            - Otorga estrellas de participación la primera vez que se usa.
            ==================================================================== */
+        // Carpeta y extensión de las imágenes reales del abecedario.
+        // Cambia ABC_IMG_EXT a 'jpg' si subes las imágenes en ese formato.
+        const ABC_IMG_DIR = 'abecedario/';
+        const ABC_IMG_EXT = 'png';
+        // Nombre de archivo por letra (la Ñ no viaja bien en nombres de archivo → 'enie').
+        function signLetterFile(ch) {
+            const c = (ch || '').toLowerCase();
+            if (c === 'ñ') return 'enie';
+            return c;
+        }
+
         let _nameStarAwarded = false;
         function renderNameInSigns(fromButton = false) {
             const input = document.getElementById('nameInput');
@@ -2598,15 +2620,22 @@
             heading.textContent = `${display} · ${totalLetters} ${totalLetters === 1 ? 'letra' : 'letras'}`;
 
             // Construye el grid: una tarjeta por letra, con separación entre palabras.
+            // Cada letra intenta mostrar PRIMERO la imagen real de abecedario/.
+            // Si esa imagen aún no se ha subido al repositorio, el onerror oculta
+            // la <img> y deja visible el dibujo SVG de respaldo (sin huecos).
             let html = '';
             words.forEach((word, wi) => {
                 html += '<div class="flex flex-wrap gap-3 sm:gap-4">';
                 word.forEach(ch => {
                     const upper = ch.toUpperCase();
+                    const file = signLetterFile(ch); // p.ej. 'a', 'enie'
                     html += `
                         <figure class="w-24 sm:w-28 flex-shrink-0">
-                            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border border-slate-200 comic-card bg-white">
-                                ${createHandLetterSVG(ch)}
+                            <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border border-slate-200 comic-card bg-white">
+                                <div class="absolute inset-0">${createHandLetterSVG(ch)}</div>
+                                <img src="${ABC_IMG_DIR}${file}.${ABC_IMG_EXT}" alt="Seña de la letra ${upper} en LSC"
+                                     class="absolute inset-0 w-full h-full object-contain bg-white"
+                                     loading="lazy" onerror="this.remove()" />
                             </div>
                             <figcaption class="mt-1.5 text-center font-kids font-extrabold text-lg text-slate-900">${upper}</figcaption>
                         </figure>`;
