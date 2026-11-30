@@ -38,63 +38,64 @@
                                Tramos claros más neutros y aireados; oscuros cálidos
                                para texto con buen contraste. */
                             slate: {
-                                50:  '#fcf8f3',
-                                100: '#f6efe6',
-                                200: '#ebdfd0',
-                                300: '#d8c3a8',
-                                400: '#b89a74',
-                                500: '#977452',
-                                600: '#785a3e',
-                                700: '#5e4631',
-                                800: '#443223',
-                                900: '#2f2217',
-                                950: '#1c140d',
+                                50:  '#fbf6ef',
+                                100: '#f4ebdd',
+                                200: '#e8d4bb',
+                                300: '#d6b488',
+                                400: '#c0905a',
+                                500: '#a6753f',
+                                600: '#8a5c30',
+                                700: '#6d4727',
+                                800: '#4e3320',
+                                900: '#352318',
+                                950: '#1f140c',
                             },
-                            /* blue -> CAFÉ CARAMELO ARMÓNICO (marca principal)
-                               Café cálido y parejo para botones y marca, sin
-                               saturar: combina suavemente con los amarillos. */
+                            /* blue -> AZUL VIVO (marca principal)
+                               El mismo azul de las imágenes de las señas (#2e8bc9),
+                               para unificar toda la página con un azul alegre. */
                             blue: {
-                                50:  '#fbf5ec',
-                                100: '#f3e7d3',
-                                200: '#e5cfa9',
-                                300: '#d3b27b',
-                                400: '#bd9353',
-                                500: '#a67b3b',
-                                600: '#8d6530',
-                                700: '#72502a',
-                                800: '#5d4126',
-                                900: '#4e3722',
-                                950: '#2c1e12',
+                                50:  '#eef7fd',
+                                100: '#d6ecf9',
+                                200: '#aed8f3',
+                                300: '#7cc0ea',
+                                400: '#4ba6dd',
+                                500: '#2e8bc9',
+                                600: '#2170a8',
+                                700: '#1d5a87',
+                                800: '#1c4c70',
+                                900: '#1b405d',
+                                950: '#12293d',
                             },
-                            /* teal -> ÁMBAR MIEL SUAVE (secundario)
-                               Dorado cálido y equilibrado que acompaña a los cafés. */
+                            /* teal -> AMARILLO DORADO VIVO (secundario)
+                               Amarillo alegre (como la muestra) que contrasta con el
+                               azul y combina con los cafés. */
                             teal: {
-                                50:  '#fdf7e8',
-                                100: '#faecc6',
-                                200: '#f4d98c',
-                                300: '#ecc258',
-                                400: '#e0ac33',
-                                500: '#cb9220',
-                                600: '#ad741a',
-                                700: '#8a561a',
-                                800: '#72451b',
-                                900: '#613a1a',
-                                950: '#371e0c',
+                                50:  '#fff9e6',
+                                100: '#fff0bf',
+                                200: '#ffe085',
+                                300: '#fccb3f',
+                                400: '#f7b91c',
+                                500: '#eba406',
+                                600: '#cc8205',
+                                700: '#a65d09',
+                                800: '#86490f',
+                                900: '#6f3d11',
+                                950: '#411f05',
                             },
-                            /* amber -> AMARILLO DORADO LUMINOSO (acento)
-                               El toque alegre de la paleta, cálido pero no chillón. */
+                            /* amber -> AMARILLO VIVO (acento)
+                               El toque alegre de la paleta, brillante y cálido. */
                             amber: {
-                                50:  '#fffbec',
-                                100: '#fff3cc',
-                                200: '#ffe795',
-                                300: '#fdd65c',
-                                400: '#f8c333',
-                                500: '#eeab16',
-                                600: '#d2870c',
-                                700: '#ab620f',
-                                800: '#8b4d13',
-                                900: '#733f13',
-                                950: '#421f05',
+                                50:  '#fff9e6',
+                                100: '#fff0bd',
+                                200: '#ffe482',
+                                300: '#ffd246',
+                                400: '#fbc01d',
+                                500: '#f5b921',
+                                600: '#d68f08',
+                                700: '#ab660b',
+                                800: '#8b5010',
+                                900: '#734111',
+                                950: '#412204',
                             },
                             /* rose -> ROJO PRIMARIO (alertas / peligro) */
                             rose: {
@@ -122,9 +123,9 @@
         :root {
             --ink: #2b1e13;          /* café oscuro: texto principal, alto contraste */
             --ink-soft: #6f5235;     /* café medio: texto secundario */
-            --brand: #8d6530;        /* café caramelo armónico (marca) */
-            --brand-2: #cb9220;      /* ámbar miel (secundario) */
-            --accent: #eeab16;       /* amarillo dorado (acento) */
+            --brand: #2e8bc9;        /* azul vivo (marca) */
+            --brand-2: #eba406;      /* amarillo dorado vivo (secundario) */
+            --accent: #f5b921;       /* amarillo vivo (acento) */
             --surface: #fffdf8;      /* blanco cálido */
             --line: #ebdfd0;         /* línea en tono tierra claro y suave */
         }
@@ -135,9 +136,9 @@
                microscopio, átomo...) repetido en mosaico, + degradados cálidos. */
             background-color: #fbf6ee;
             background-image:
-                radial-gradient(1200px 560px at 10% -10%, rgba(240, 166, 7, 0.08), transparent 62%),
-                radial-gradient(1000px 540px at 100% 0%, rgba(150, 95, 31, 0.06), transparent 58%),
-                radial-gradient(900px 620px at 50% 125%, rgba(217, 142, 10, 0.05), transparent 62%),
+                radial-gradient(1100px 520px at 8% -10%, rgba(245, 185, 33, 0.12), transparent 60%),
+                radial-gradient(1000px 560px at 100% 0%, rgba(46, 139, 201, 0.12), transparent 58%),
+                radial-gradient(950px 600px at 50% 125%, rgba(166, 117, 63, 0.08), transparent 62%),
                 var(--science-pattern);
             background-repeat: no-repeat, no-repeat, no-repeat, repeat;
             background-size: auto, auto, auto, 300px 300px;
@@ -166,7 +167,7 @@
         /* ---- Foco accesible y visible en TODOS los elementos interactivos ---- */
         a:focus-visible, button:focus-visible, [tabindex]:focus-visible,
         input:focus-visible, label:focus-visible, [role="button"]:focus-visible {
-            outline: 3px solid #8d6530;
+            outline: 3px solid #2e8bc9;
             outline-offset: 2px;
             border-radius: 10px;
         }
@@ -211,8 +212,8 @@
         }
 
         /* ---- Stepper de la ruta de aprendizaje ---- */
-        .step-item[aria-current="step"] .step-dot { background:#8d6530; color:#fff; border-color:#8d6530; }
-        .step-item[data-done="true"] .step-dot { background:#cb9220; color:#fff; border-color:#cb9220; }
+        .step-item[aria-current="step"] .step-dot { background:#2e8bc9; color:#fff; border-color:#2e8bc9; }
+        .step-item[data-done="true"] .step-dot { background:#eba406; color:#fff; border-color:#eba406; }
 
         /* ---- Oculto accesible (texto solo para lectores de pantalla) ---- */
         .sr-only {
@@ -764,7 +765,7 @@
                     </div>
                     <!-- Rejilla de letras sobre fondo suave -->
                     <div class="p-4 sm:p-6 bg-gradient-to-b from-amber-50/60 to-white">
-                        <div id="nameSignsGrid" class="flex flex-wrap gap-3 sm:gap-5 justify-center sm:justify-start" aria-live="polite"></div>
+                        <div id="nameSignsGrid" aria-live="polite"></div>
                     </div>
                 </div>
             </div>
@@ -2654,56 +2655,57 @@
             // Cada letra intenta mostrar PRIMERO la imagen real de abecedario/.
             // Si esa imagen aún no se ha subido al repositorio, el onerror oculta
             // la <img> y deja visible el dibujo SVG de respaldo (sin huecos).
-            let html = '';
+            // Celda de imagen: ocupa el ancho de su columna, con proporción fija.
+            // object-contain muestra la seña + letra completas; el azul rellena.
+            const cell = (ch, upper, src, step) => `
+                <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
+                    <div class="hidden absolute inset-0 items-center justify-center" data-fallback>${createHandLetterSVG(ch)}</div>
+                    <img src="${src}" alt="Seña de la letra ${upper} en LSC${step ? ', movimiento ' + step : ''}"
+                         class="absolute inset-0 w-full h-full object-contain"
+                         loading="lazy"
+                         onerror="this.style.display='none'; var fb=this.previousElementSibling; if(fb){fb.classList.remove('hidden'); fb.classList.add('flex');}" />
+                    ${step ? `<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shadow">${step}</span>` : ''}
+                </div>`;
+
+            const chip = (upper, extra = '') => `
+                <figcaption class="mt-2 flex items-center justify-center gap-1.5">
+                    <span class="inline-flex items-center justify-center min-w-[2rem] h-8 px-2 rounded-full bg-amber-100 border border-amber-200 font-kids font-extrabold text-lg text-amber-800">${upper}</span>
+                    ${extra}
+                </figcaption>`;
+
+            // Rejilla de 5 columnas (responsiva: 2 en móvil, 3 en sm, 5 en lg).
+            // Cada letra ocupa 1 columna; las de movimiento (2 imágenes) ocupan 2.
+            let html = '<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">';
             words.forEach((word, wi) => {
-                // Cada palabra en su propio bloque; separación extra entre palabras.
-                html += `<div class="flex flex-wrap gap-3 sm:gap-5 justify-center sm:justify-start ${wi > 0 ? 'sm:pl-4 sm:border-l sm:border-dashed sm:border-amber-200' : ''}">`;
+                if (wi > 0) {
+                    // Separador de palabra: una fila completa con un espacio sutil.
+                    html += '<div class="col-span-full h-0"></div>';
+                }
                 word.forEach(ch => {
                     const upper = ch.toUpperCase();
-                    const file = signLetterFile(ch); // p.ej. 'a', 'enie'
+                    const file = signLetterFile(ch);
                     const isDouble = !!ABC_DOUBLE[file];
 
-                    // Celda de imagen: rectangular (como las fotos) y object-contain
-                    // para mostrar la letra + la seña COMPLETAS; el azul del fondo
-                    // se funde con el de la imagen, sin bordes ni recortes.
-                    const cell = (src, step) => `
-                        <div class="relative w-36 sm:w-44 aspect-[16/9] rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
-                            <div class="hidden absolute inset-0 items-center justify-center" data-fallback>${createHandLetterSVG(ch)}</div>
-                            <img src="${src}" alt="Seña de la letra ${upper} en LSC${step ? ', movimiento ' + step : ''}"
-                                 class="absolute inset-0 w-full h-full object-contain"
-                                 loading="lazy"
-                                 onerror="this.style.display='none'; var fb=this.previousElementSibling; if(fb){fb.classList.remove('hidden'); fb.classList.add('flex');}" />
-                            ${step ? `<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shadow">${step}</span>` : ''}
-                        </div>`;
-
-                    // Chip con la letra debajo de cada tarjeta.
-                    const chip = (extra = '') => `
-                        <figcaption class="mt-2 flex items-center justify-center gap-1.5">
-                            <span class="inline-flex items-center justify-center min-w-[1.9rem] h-7 px-2 rounded-full bg-amber-100 border border-amber-200 font-kids font-extrabold text-base text-amber-800">${upper}</span>
-                            ${extra}
-                        </figcaption>`;
-
                     if (isDouble) {
-                        // Letra con movimiento: dos imágenes (paso 1 y 2) con una flecha.
+                        // Letra con movimiento: ocupa 2 columnas y muestra sus 2 imágenes.
                         html += `
-                            <figure class="flex-shrink-0 transition hover:-translate-y-0.5">
-                                <div class="flex items-center gap-1.5 rounded-2xl bg-white/60 p-1.5">
-                                    ${cell(`${ABC_IMG_DIR}${file}.${ABC_IMG_EXT}`, 1)}
-                                    <i data-lucide="chevron-right" class="w-5 h-5 text-amber-400 flex-shrink-0"></i>
-                                    ${cell(`${ABC_IMG_DIR}${file}2.${ABC_IMG_EXT}`, 2)}
+                            <figure class="col-span-2 transition hover:-translate-y-0.5">
+                                <div class="grid grid-cols-2 gap-2 items-center">
+                                    ${cell(ch, upper, `${ABC_IMG_DIR}${file}.${ABC_IMG_EXT}`, 1)}
+                                    ${cell(ch, upper, `${ABC_IMG_DIR}${file}2.${ABC_IMG_EXT}`, 2)}
                                 </div>
-                                ${chip('<span class="text-[11px] font-semibold text-slate-500">movimiento</span>')}
+                                ${chip(upper, '<span class="text-[11px] font-semibold text-slate-500">movimiento</span>')}
                             </figure>`;
                     } else {
                         html += `
-                            <figure class="flex-shrink-0 transition hover:-translate-y-0.5">
-                                ${cell(`${ABC_IMG_DIR}${file}.${ABC_IMG_EXT}`, 0)}
-                                ${chip()}
+                            <figure class="transition hover:-translate-y-0.5">
+                                ${cell(ch, upper, `${ABC_IMG_DIR}${file}.${ABC_IMG_EXT}`, 0)}
+                                ${chip(upper)}
                             </figure>`;
                     }
                 });
-                html += '</div>';
             });
+            html += '</div>';
             grid.innerHTML = html;
             safeIcons();
 
