@@ -2663,12 +2663,14 @@
                     const file = signLetterFile(ch); // p.ej. 'a', 'enie'
                     const isDouble = !!ABC_DOUBLE[file];
 
-                    // Celda de imagen: la <img> real sobre el dibujo SVG de respaldo.
+                    // Celda de imagen: rectangular (como las fotos) y object-contain
+                    // para mostrar la letra + la seña COMPLETAS; el azul del fondo
+                    // se funde con el de la imagen, sin bordes ni recortes.
                     const cell = (src, step) => `
-                        <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
+                        <div class="relative w-36 sm:w-44 aspect-[16/9] rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
                             <div class="absolute inset-0 opacity-90">${createHandLetterSVG(ch)}</div>
                             <img src="${src}" alt="Seña de la letra ${upper} en LSC${step ? ', movimiento ' + step : ''}"
-                                 class="absolute inset-0 w-full h-full object-cover"
+                                 class="absolute inset-0 w-full h-full object-contain"
                                  loading="lazy" onerror="this.remove()" />
                             ${step ? `<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shadow">${step}</span>` : ''}
                         </div>`;
@@ -2693,7 +2695,7 @@
                             </figure>`;
                     } else {
                         html += `
-                            <figure class="w-24 sm:w-28 flex-shrink-0 transition hover:-translate-y-0.5">
+                            <figure class="flex-shrink-0 transition hover:-translate-y-0.5">
                                 ${cell(`${ABC_IMG_DIR}${file}.${ABC_IMG_EXT}`, 0)}
                                 ${chip()}
                             </figure>`;
