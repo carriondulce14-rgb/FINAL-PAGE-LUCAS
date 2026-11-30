@@ -2668,10 +2668,11 @@
                     // se funde con el de la imagen, sin bordes ni recortes.
                     const cell = (src, step) => `
                         <div class="relative w-36 sm:w-44 aspect-[16/9] rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
-                            <div class="absolute inset-0 opacity-90">${createHandLetterSVG(ch)}</div>
+                            <div class="hidden absolute inset-0 items-center justify-center" data-fallback>${createHandLetterSVG(ch)}</div>
                             <img src="${src}" alt="Seña de la letra ${upper} en LSC${step ? ', movimiento ' + step : ''}"
                                  class="absolute inset-0 w-full h-full object-contain"
-                                 loading="lazy" onerror="this.remove()" />
+                                 loading="lazy"
+                                 onerror="this.style.display='none'; var fb=this.previousElementSibling; if(fb){fb.classList.remove('hidden'); fb.classList.add('flex');}" />
                             ${step ? `<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center shadow">${step}</span>` : ''}
                         </div>`;
 
