@@ -766,14 +766,24 @@
                     <!-- Rejilla de letras sobre fondo suave -->
                     <div class="p-4 sm:p-6 bg-gradient-to-b from-amber-50/60 to-white">
                         <!-- Aviso: hay letras con movimiento -->
-                        <div class="mb-4 flex items-start gap-2.5 rounded-xl bg-blue-50 border border-blue-200 p-3">
-                            <span class="inline-flex items-center gap-1 px-1.5 h-6 rounded-full bg-amber-500 text-white text-[11px] font-bold shadow flex-shrink-0 mt-0.5">
-                                <i data-lucide="play" class="w-3 h-3"></i>mov
-                            </span>
-                            <p class="text-xs sm:text-sm text-blue-900 leading-snug">
-                                Algunas letras (como <strong>G, H, M y X</strong>) se hacen con <strong>movimiento</strong>.
-                                En esas verás el botón <strong>“mov”</strong> en la esquina: tócalo para ver el siguiente paso de la seña.
+                        <div class="mb-4 rounded-xl bg-blue-50 border border-blue-200 p-3 space-y-2">
+                            <p class="text-xs sm:text-sm font-bold text-blue-900 flex items-center gap-1.5">
+                                <i data-lucide="info" class="w-4 h-4"></i> Cómo leer las señas
                             </p>
+                            <ul class="text-xs sm:text-sm text-blue-900 leading-snug space-y-1.5">
+                                <li class="flex items-start gap-2">
+                                    <span class="inline-flex items-center gap-1 px-1.5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold shadow flex-shrink-0 mt-0.5"><i data-lucide="play" class="w-2.5 h-2.5"></i>mov</span>
+                                    <span><strong>Letras con movimiento</strong> (G y H): tienen dos pasos. Toca el botón <strong>“mov”</strong> para ver el siguiente.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="inline-flex items-center gap-1 px-1.5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold shadow flex-shrink-0 mt-0.5"><i data-lucide="rotate-cw" class="w-2.5 h-2.5"></i>ángulo</span>
+                                    <span><strong>M y X</strong> son <strong>una sola seña vista desde dos ángulos</strong> (para hacerla bien). Toca <strong>“ángulo”</strong> para ver la otra vista.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="inline-flex items-center gap-1 px-1.5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold shadow flex-shrink-0 mt-0.5"><i data-lucide="wand-2" class="w-2.5 h-2.5"></i>mov</span>
+                                    <span><strong>J, K, Ñ, Q y Z</strong> también llevan movimiento; como se muestran en una sola foto, <strong>el movimiento se infiere</strong> (lee la nota bajo la letra).</span>
+                                </li>
+                            </ul>
                         </div>
                         <div id="nameSignsGrid" aria-live="polite"></div>
                     </div>
@@ -2614,8 +2624,19 @@
         // Cambia ABC_IMG_EXT a 'jpg' si subes las imágenes en ese formato.
         const ABC_IMG_DIR = 'abecedario/';
         const ABC_IMG_EXT = 'jpg';
-        // Letras con movimiento que tienen una segunda imagen (<letra>2.jpg).
-        const ABC_DOUBLE = { g: true, h: true, m: true, x: true };
+        // Letras con DOS imágenes y su tipo:
+        //   'mov'     -> movimiento real (dos pasos de la seña): G, H
+        //   'angulos' -> MISMA seña vista desde dos ángulos (no es movimiento): M, X
+        const ABC_DOUBLE = { g: 'mov', h: 'mov', m: 'angulos', x: 'angulos' };
+        // Letras con UNA sola imagen pero cuyo gesto lleva movimiento (se infiere).
+        // Se muestra una etiqueta y una breve descripción del movimiento.
+        const ABC_MOVE_DESC = {
+            j: 'El meñique extendido dibuja en el aire el gancho de la “J”, hacia abajo y adentro.',
+            k: 'Índice y medio en “V” con el pulgar en medio; leve movimiento de muñeca hacia arriba/adelante.',
+            'ñ': 'Como la N (índice y medio sobre el pulgar) con un vaivén lateral de la muñeca (la virgulilla ~).',
+            q: 'Pulgar e índice en pinza hacia abajo, con un ligero movimiento hacia abajo o adelante.',
+            z: 'El índice extendido dibuja en el aire el zigzag de la “Z”.'
+        };
         // Nombre de archivo por letra (la Ñ no viaja bien en nombres de archivo → 'enie').
         function signLetterFile(ch) {
             const c = (ch || '').toLowerCase();
@@ -2716,32 +2737,53 @@
                 word.forEach(ch => {
                     const upper = ch.toUpperCase();
                     const file = signLetterFile(ch);
-                    const isDouble = !!ABC_DOUBLE[file];
+                    const dbl = ABC_DOUBLE[file];          // 'mov' | 'angulos' | undefined
+                    const moveDesc = ABC_MOVE_DESC[file];  // descripción si lleva movimiento con 1 imagen
 
-                    if (isDouble) {
-                        // Letra con MOVIMIENTO: una sola tarjeta (1 columna, igual que
-                        // las demás) que alterna entre las 2 imágenes en la misma
-                        // posición, tipo GIF. No parece una letra repetida.
+                    if (dbl) {
+                        // Letra con DOS imágenes: el jugador toca el botón para alternar.
                         const src1 = `${ABC_IMG_DIR}${file}.${ABC_IMG_EXT}`;
                         const src2 = `${ABC_IMG_DIR}${file}2.${ABC_IMG_EXT}`;
+                        const esMov = dbl === 'mov';
+                        const btnText = esMov ? 'mov' : 'ángulo';
+                        const btnTitle = esMov ? 'Tocar para ver el siguiente paso del movimiento'
+                                               : 'Tocar para ver la seña desde el otro ángulo';
+                        const capLabel = esMov ? 'movimiento' : 'mismo signo · 2 ángulos';
                         html += `
                             <figure class="transition hover:-translate-y-0.5">
                                 <div data-anim-card class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
                                     <div class="hidden absolute inset-0 items-center justify-center" data-fallback>${createHandLetterSVG(ch)}</div>
-                                    <img src="${src1}" alt="Seña de la letra ${upper} en LSC, movimiento"
+                                    <img src="${src1}" alt="Seña de la letra ${upper} en LSC${esMov ? ', movimiento' : ', vista 1'}"
                                          class="abc-anim absolute inset-0 w-full h-full object-contain transition-opacity duration-200"
                                          data-frames='["${src1}","${src2}"]' data-frame="0"
                                          loading="lazy"
                                          onerror="this.style.display='none'; var fb=this.previousElementSibling; if(fb){fb.classList.remove('hidden'); fb.classList.add('flex');}" />
-                                    <!-- Badge "mov" = botón: el jugador lo toca y cambia al otro movimiento -->
                                     <button type="button" onclick="stepLetterFrame(this)"
-                                        title="Tocar para ver el siguiente movimiento de la seña"
-                                        aria-label="Cambiar al siguiente movimiento de la seña ${upper}"
-                                        class="absolute top-1.5 left-1.5 inline-flex items-center gap-1 pl-1.5 pr-2 h-6 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold shadow transition">
-                                        <i data-lucide="play" class="w-3 h-3"></i>mov <span data-step-badge>1/2</span>
+                                        title="${btnTitle}"
+                                        aria-label="${btnTitle} de la seña ${upper}"
+                                        class="absolute top-1.5 left-1.5 inline-flex items-center gap-1 pl-1.5 pr-2 h-6 rounded-full ${esMov ? 'bg-amber-500 hover:bg-amber-600' : 'bg-blue-600 hover:bg-blue-700'} text-white text-[11px] font-bold shadow transition">
+                                        <i data-lucide="${esMov ? 'play' : 'rotate-cw'}" class="w-3 h-3"></i>${btnText} <span data-step-badge>1/2</span>
                                     </button>
                                 </div>
-                                ${chip(upper, '<span class="text-[11px] font-semibold text-slate-500">movimiento</span>')}
+                                ${chip(upper, `<span class="text-[11px] font-semibold text-slate-500">${capLabel}</span>`)}
+                            </figure>`;
+                    } else if (moveDesc) {
+                        // Letra con movimiento pero UNA sola imagen: el movimiento se
+                        // infiere; se muestra una etiqueta y una breve descripción.
+                        html += `
+                            <figure class="transition hover:-translate-y-0.5">
+                                <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
+                                    <div class="hidden absolute inset-0 items-center justify-center" data-fallback>${createHandLetterSVG(ch)}</div>
+                                    <img src="${ABC_IMG_DIR}${file}.${ABC_IMG_EXT}" alt="Seña de la letra ${upper} en LSC (con movimiento)"
+                                         class="absolute inset-0 w-full h-full object-contain"
+                                         loading="lazy"
+                                         onerror="this.style.display='none'; var fb=this.previousElementSibling; if(fb){fb.classList.remove('hidden'); fb.classList.add('flex');}" />
+                                    <span class="absolute top-1.5 left-1.5 inline-flex items-center gap-1 pl-1.5 pr-2 h-6 rounded-full bg-amber-500 text-white text-[11px] font-bold shadow">
+                                        <i data-lucide="wand-2" class="w-3 h-3"></i>movimiento
+                                    </span>
+                                </div>
+                                ${chip(upper)}
+                                <figcaption class="mt-1 max-w-[12rem] mx-auto text-center text-[11px] leading-snug text-slate-500">${moveDesc}</figcaption>
                             </figure>`;
                     } else {
                         html += `
