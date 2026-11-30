@@ -2622,19 +2622,38 @@
             if (!imgs.length) return;
             // Si el usuario pidió reducir animaciones, deja la primera imagen fija.
             if (appState.reduceMotion) return;
+            // Ritmo más rápido (tipo GIF). Las tarjetas en modo manual no se animan.
             _letterAnimTimer = setInterval(() => {
-                imgs.forEach(img => {
-                    let frames;
-                    try { frames = JSON.parse(img.getAttribute('data-frames') || '[]'); } catch (e) { frames = []; }
-                    if (frames.length < 2) return;
-                    let i = (parseInt(img.getAttribute('data-frame'), 10) || 0);
-                    i = (i + 1) % frames.length;
-                    img.setAttribute('data-frame', i);
-                    // Pequeño fundido al cambiar de fotograma.
-                    img.style.opacity = '0.35';
-                    setTimeout(() => { img.src = frames[i]; img.style.opacity = '1'; }, 120);
-                });
-            }, 900);
+                imgs.forEach(img => showLetterFrame(img, 'next', false));
+            }, 500);
+        }
+
+        // Muestra un fotograma de una letra con movimiento.
+        //  dir: 'next' avanza; o un índice numérico concreto.
+        //  manual=true marca la tarjeta como controlada por el jugador (pausa auto).
+        function showLetterFrame(img, dir, manual) {
+            let frames;
+            try { frames = JSON.parse(img.getAttribute('data-frames') || '[]'); } catch (e) { frames = []; }
+            if (frames.length < 2) return;
+            if (img.getAttribute('data-manual') === '1' && !manual && dir === 'next') return; // en pausa manual
+            let i = (parseInt(img.getAttribute('data-frame'), 10) || 0);
+            i = (dir === 'next') ? (i + 1) % frames.length : (dir % frames.length);
+            img.setAttribute('data-frame', i);
+            img.style.opacity = '0.4';
+            setTimeout(() => { img.src = frames[i]; img.style.opacity = '1'; }, 90);
+            // Actualiza el indicador de paso (1/2) si existe.
+            const badge = img.parentElement && img.parentElement.querySelector('[data-step-badge]');
+            if (badge) badge.textContent = (i + 1) + '/' + frames.length;
+        }
+
+        // Botón del jugador: pausa la animación y avanza manualmente de fotograma.
+        function stepLetterFrame(btn) {
+            const box = btn.closest('[data-anim-card]');
+            if (!box) return;
+            const img = box.querySelector('.abc-anim');
+            if (!img) return;
+            img.setAttribute('data-manual', '1'); // toma control: detiene el auto-avance
+            showLetterFrame(img, 'next', true);
         }
 
         let _nameStarAwarded = false;
@@ -2718,16 +2737,20 @@
                         const src2 = `${ABC_IMG_DIR}${file}2.${ABC_IMG_EXT}`;
                         html += `
                             <figure class="transition hover:-translate-y-0.5">
-                                <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
+                                <div data-anim-card class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden ring-1 ring-black/5 shadow-sm" style="background:#2e8bc9;">
                                     <div class="hidden absolute inset-0 items-center justify-center" data-fallback>${createHandLetterSVG(ch)}</div>
                                     <img src="${src1}" alt="Seña de la letra ${upper} en LSC, movimiento"
-                                         class="abc-anim absolute inset-0 w-full h-full object-contain transition-opacity duration-300"
+                                         class="abc-anim absolute inset-0 w-full h-full object-contain transition-opacity duration-200"
                                          data-frames='["${src1}","${src2}"]' data-frame="0"
                                          loading="lazy"
                                          onerror="this.style.display='none'; var fb=this.previousElementSibling; if(fb){fb.classList.remove('hidden'); fb.classList.add('flex');}" />
-                                    <span class="absolute top-1.5 right-1.5 inline-flex items-center gap-1 px-1.5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold shadow">
-                                        <i data-lucide="play" class="w-2.5 h-2.5"></i>mov
+                                    <span class="absolute top-1.5 left-1.5 inline-flex items-center gap-1 px-1.5 h-5 rounded-full bg-amber-500 text-white text-[10px] font-bold shadow">
+                                        <i data-lucide="film" class="w-2.5 h-2.5"></i>mov <span data-step-badge>1/2</span>
                                     </span>
+                                    <button type="button" onclick="stepLetterFrame(this)" title="Ver el siguiente paso de la seña" aria-label="Ver el siguiente paso de la seña ${upper}"
+                                        class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-full bg-white/90 hover:bg-white text-blue-700 shadow flex items-center justify-center transition">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
                                 </div>
                                 ${chip(upper, '<span class="text-[11px] font-semibold text-slate-500">movimiento</span>')}
                             </figure>`;
